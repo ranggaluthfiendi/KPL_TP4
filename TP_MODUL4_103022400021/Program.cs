@@ -40,11 +40,54 @@
     }
 }
 
+class DoorMachine
+{
+    private string state;
+
+    public DoorMachine()
+    {
+        state = "Terkunci";
+        Console.WriteLine("Pintu terkunci");
+    }
+
+    public void BukaPintu()
+    {
+        if (state == "Terkunci")
+        {
+            state = "Terbuka";
+            Console.WriteLine("Pintu tidak terkunci");
+        }
+        else if (state == "Terbuka")
+        {
+            Console.WriteLine("Pintu tidak terkunci");
+        }
+    }
+
+    public void KunciPintu()
+    {
+        if (state == "Terbuka")
+        {
+            state = "Terkunci";
+            Console.WriteLine("Pintu terkunci");
+        }
+        else if (state == "Terkunci")
+        {
+            Console.WriteLine("Pintu terkunci");
+        }
+    }
+}
+
 class Program
 {
     static void Main(string[] args)
     {
         KodePos kp = new KodePos();
+        DoorMachine door = new DoorMachine();
+
+        door.BukaPintu();
+        door.BukaPintu();
+        door.KunciPintu();
+        door.KunciPintu();
 
         Console.Write("Masukkan Kelurahan: ");
         string kel = Console.ReadLine();
@@ -59,8 +102,6 @@ class Program
         {
             Console.WriteLine("Kelurahan tidak ditemukan");
         }
-           
-
-        Console.ReadLine();
+        
     }
 }
